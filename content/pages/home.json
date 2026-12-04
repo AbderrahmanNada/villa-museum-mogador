@@ -1,16 +1,6 @@
 {
-  "meta": {
-    "title": {
-      "fr": "villa museum mogador — Habiter une œuvre · Essaouira",
-      "en": "villa museum mogador — A work of art you can live in · Essaouira"
-    },
-    "desc": {
-      "fr": "villa museum mogador, Essaouira : une maison composée comme une œuvre par l'architecte et photographe Rachid Haloui. Architecture, collections, photographie, hospitalité. Boutique Museum Residence.",
-      "en": "villa museum mogador, Essaouira: a house composed as a work of art is composed, by Rachid Haloui, architect and photographer. Architecture, collections, photography, hospitality. A Boutique Museum Residence."
-    }
-  },
   "heroSig": {
-    "fr": "Habiter une œuvre.",
+    "fr": "Habiter une œuvre. ",
     "en": "A work of art you can live in."
   },
   "concept": {
@@ -94,5 +84,15 @@
   "inviteTitle": {
     "fr": "La maison répond elle-même.",
     "en": "The house replies in person."
+  },
+  "meta": {
+    "title": {
+      "fr": "villa museum mogador — Habiter une œuvre · Essaouira",
+      "en": "villa museum mogador — A work of art you can live in · Essaouira"
+    },
+    "desc": {
+      "fr": "villa museum mogador, Essaouira : une maison composée comme une œuvre par l'architecte et photographe Rachid Haloui. Architecture, collections, photographie, hospitalité. Boutique Museum Residence.",
+      "en": "villa museum mogador, Essaouira: a house composed as a work of art is composed, by Rachid Haloui, architect and photographer. Architecture, collections, photography, hospitality. A Boutique Museum Residence."
+    }
   }
 }

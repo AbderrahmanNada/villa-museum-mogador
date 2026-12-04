@@ -15,7 +15,8 @@ const DIST = resolve(__dir, "dist");
 // Surchargeable sans rebuild du fichier : VMM_ORIGIN=... node build.mjs
 const ORIGIN = process.env.VMM_ORIGIN || "https://villamuseummogador.com";
 
-const T = (o, lang) => (o && typeof o === "object" && !Array.isArray(o) ? o[lang] : o);
+// Une case vidée dans l'interface d'édition disparaît du JSON : elle compte comme un texte vide.
+const T = (o, lang) => (o && typeof o === "object" && !Array.isArray(o) ? o[lang] : o) ?? "";
 const href = (slug, lang) => `/${lang}/${slug ? slug + ".html" : "index.html"}`;
 const other = (lang) => (lang === "fr" ? "en" : "fr");
 
@@ -161,7 +162,7 @@ function schema(lang) {
 
 /* ---------- composants de section -------------------------------------- */
 const reveal = (h, i = 0) => `<div data-reveal style="transition-delay:${i * 90}ms">${h}</div>`;
-const soon = (txt) => `<p class="soon">${txt}</p>`;
+const soon = (txt) => (txt ? `<p class="soon">${txt}</p>` : "");
 /* Crédit photographique. Format cible : Titre — lieu — année — © Rachid Haloui.
    Lieu et année restent à collecter auprès de M. Haloui ; ils s'inséreront ici. */
 function photoCredit(id, lang) {
@@ -173,7 +174,7 @@ function photoCredit(id, lang) {
 /* Rend une chaîne OU un tableau de paragraphes (le contenu peut être scandé). */
 function P(v, lang, cls = "") {
   const x = T(v, lang);
-  const arr = Array.isArray(x) ? x : [x];
+  const arr = (Array.isArray(x) ? x : [x]).filter(Boolean);
   const c = cls ? ` class="${cls}"` : "";
   return arr.map((t) => `<p${c}>${t}</p>`).join("\n");
 }
@@ -344,7 +345,7 @@ function residences(lang) {
         <p class="prat__fact">${T(p.onRequest, lang)}</p>
       </div></article>`, i % 2)).join("")}
   </div>
-  <p class="soon" style="margin-top:2rem">${T(p.note, lang)}</p>
+  ${T(p.note, lang) ? `<p class="soon" style="margin-top:2rem">${T(p.note, lang)}</p>` : ""}
 </div></section>`;
 }
 
@@ -365,7 +366,7 @@ function experience(lang) {
 <section class="band band--paper2"><div class="container">
   ${reveal(`<span class="kicker">${T(ui.practical, lang)}</span>
     <h2 class="sec-head" style="font-size:var(--step-2);font-weight:300;margin:.5rem 0 1.4rem">${T(p.servicesTitle, lang)}</h2>
-    <ul class="svc">${T(p.services, lang).map((x) => `<li>${x}</li>`).join("")}</ul>`)}
+    <ul class="svc">${[].concat(T(p.services, lang)).filter(Boolean).map((x) => `<li>${x}</li>`).join("")}</ul>`)}
 </div></section>`;
 }
 
@@ -412,7 +413,7 @@ function essaouira(lang) {
 
 function reserver(lang) {
   const p = pages["reserver"];
-  const f = p.form;
+  const f = p.form || {};
   // Les 4 appartements viennent de content.mjs — jamais réécrits en dur ici.
   const aptOptions = pages["les-residences"].apts
     .map((a) => `<option>${T(a.name, lang)}</option>`).join("");

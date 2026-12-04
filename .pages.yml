@@ -18,51 +18,14 @@
       "type": "file",
       "path": "content/pages/home.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "heroSig",
-          "label": "Hero Sig",
+          "label": "Phrase sur la grande photo du haut",
           "type": "object",
           "fields": [
             {
@@ -72,14 +35,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "concept",
-          "label": "Concept",
+          "label": "Texte sous la grande photo (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -90,7 +53,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -98,7 +61,7 @@
         },
         {
           "name": "doorsIntro",
-          "label": "Doors Intro",
+          "label": "Petit titre au-dessus des trois portes",
           "type": "object",
           "fields": [
             {
@@ -108,14 +71,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "museumTitle",
-          "label": "Museum Title",
+          "label": "Titre · Un musée dès le seuil",
           "type": "object",
           "fields": [
             {
@@ -125,14 +88,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "museumBody",
-          "label": "Museum Body",
+          "label": "Texte · Un musée dès le seuil",
           "type": "object",
           "fields": [
             {
@@ -143,7 +106,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -151,7 +114,7 @@
         },
         {
           "name": "aptTitle",
-          "label": "Apt Title",
+          "label": "Titre · Quatre appartements",
           "type": "object",
           "fields": [
             {
@@ -161,14 +124,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "aptBody",
-          "label": "Apt Body",
+          "label": "Texte · Quatre appartements",
           "type": "object",
           "fields": [
             {
@@ -179,7 +142,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -187,7 +150,7 @@
         },
         {
           "name": "essaouiraTitle",
-          "label": "Essaouira Title",
+          "label": "Titre · Essaouira",
           "type": "object",
           "fields": [
             {
@@ -197,14 +160,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "essaouiraBody",
-          "label": "Essaouira Body",
+          "label": "Texte · Essaouira",
           "type": "object",
           "fields": [
             {
@@ -215,7 +178,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -223,7 +186,7 @@
         },
         {
           "name": "inviteTitle",
-          "label": "Invite Title",
+          "label": "Phrase au-dessus du lien vers Réserver",
           "type": "object",
           "fields": [
             {
@@ -233,10 +196,58 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -246,51 +257,14 @@
       "type": "file",
       "path": "content/pages/la-villa.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -300,14 +274,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -317,14 +291,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -335,43 +309,7 @@
             },
             {
               "name": "en",
-              "label": "English",
-              "type": "text",
-              "list": true
-            }
-          ]
-        },
-        {
-          "name": "immersionTitle",
-          "label": "Immersion Title",
-          "type": "object",
-          "fields": [
-            {
-              "name": "fr",
-              "label": "Français",
-              "type": "string"
-            },
-            {
-              "name": "en",
-              "label": "English",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "name": "immersion",
-          "label": "Immersion",
-          "type": "object",
-          "fields": [
-            {
-              "name": "fr",
-              "label": "Français",
-              "type": "text",
-              "list": true
-            },
-            {
-              "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -379,7 +317,7 @@
         },
         {
           "name": "progTitle",
-          "label": "Prog Title",
+          "label": "Titre · La maison, niveau par niveau",
           "type": "object",
           "fields": [
             {
@@ -389,14 +327,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "prog",
-          "label": "Prog",
+          "label": "Texte · La maison, niveau par niveau",
           "type": "object",
           "fields": [
             {
@@ -407,11 +345,95 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
           ]
+        },
+        {
+          "name": "immersionTitle",
+          "label": "Titre · Immersion culturelle",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fr",
+              "label": "Français",
+              "type": "string"
+            },
+            {
+              "name": "en",
+              "label": "Anglais",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "immersion",
+          "label": "Texte · Immersion culturelle",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fr",
+              "label": "Français",
+              "type": "text",
+              "list": true
+            },
+            {
+              "name": "en",
+              "label": "Anglais",
+              "type": "text",
+              "list": true
+            }
+          ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -421,51 +443,14 @@
       "type": "file",
       "path": "content/pages/les-residences.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -475,14 +460,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -492,14 +477,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -510,7 +495,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -518,18 +503,21 @@
         },
         {
           "name": "apts",
-          "label": "Apts",
+          "label": "Les quatre appartements",
           "type": "object",
-          "list": true,
+          "list": {
+            "min": 4,
+            "max": 4
+          },
           "fields": [
             {
               "name": "name",
-              "label": "Name",
+              "label": "Nom de l'appartement",
               "type": "string"
             },
             {
               "name": "level",
-              "label": "Level",
+              "label": "Étage",
               "type": "object",
               "fields": [
                 {
@@ -539,14 +527,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "link",
-              "label": "Link",
+              "label": "Phrase sur la communication entre appartements",
               "type": "object",
               "fields": [
                 {
@@ -556,14 +544,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "text"
                 }
               ]
             },
             {
               "name": "desc",
-              "label": "Description",
+              "label": "Texte de présentation",
               "type": "object",
               "fields": [
                 {
@@ -574,7 +562,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "text",
                   "list": true
                 }
@@ -582,7 +570,7 @@
             },
             {
               "name": "facts",
-              "label": "Facts",
+              "label": "Surface, lits, salles de bains",
               "type": "object",
               "fields": [
                 {
@@ -592,7 +580,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "text"
                 }
               ]
@@ -601,7 +589,7 @@
         },
         {
           "name": "equipment",
-          "label": "Equipment",
+          "label": "Équipement (identique pour les 4 appartements)",
           "type": "object",
           "fields": [
             {
@@ -611,14 +599,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text"
             }
           ]
         },
         {
           "name": "onRequest",
-          "label": "On Request",
+          "label": "Fourni à la demande (identique pour les 4 appartements)",
           "type": "object",
           "fields": [
             {
@@ -628,14 +616,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text"
             }
           ]
         },
         {
           "name": "note",
-          "label": "Note",
+          "label": "Note en bas de la page",
           "type": "object",
           "fields": [
             {
@@ -645,10 +633,58 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text"
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -658,51 +694,14 @@
       "type": "file",
       "path": "content/pages/la-collection.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -712,14 +711,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -729,14 +728,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -747,11 +746,59 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -761,51 +808,14 @@
       "type": "file",
       "path": "content/pages/l-experience.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -815,14 +825,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -832,14 +842,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -850,43 +860,7 @@
             },
             {
               "name": "en",
-              "label": "English",
-              "type": "text",
-              "list": true
-            }
-          ]
-        },
-        {
-          "name": "servicesTitle",
-          "label": "Services Title",
-          "type": "object",
-          "fields": [
-            {
-              "name": "fr",
-              "label": "Français",
-              "type": "string"
-            },
-            {
-              "name": "en",
-              "label": "English",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "name": "services",
-          "label": "Services",
-          "type": "object",
-          "fields": [
-            {
-              "name": "fr",
-              "label": "Français",
-              "type": "text",
-              "list": true
-            },
-            {
-              "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -894,13 +868,16 @@
         },
         {
           "name": "rituals",
-          "label": "Rituals",
+          "label": "Les trois moments de la journée",
           "type": "object",
-          "list": true,
+          "list": {
+            "min": 3,
+            "max": 3
+          },
           "fields": [
             {
               "name": "k",
-              "label": "Surtitre",
+              "label": "Petit mot au-dessus du titre",
               "type": "object",
               "fields": [
                 {
@@ -910,7 +887,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
@@ -927,7 +904,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
@@ -944,12 +921,96 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "text"
                 }
               ]
             }
           ]
+        },
+        {
+          "name": "servicesTitle",
+          "label": "Titre · Services de la maison",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fr",
+              "label": "Français",
+              "type": "string"
+            },
+            {
+              "name": "en",
+              "label": "Anglais",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "services",
+          "label": "Liste des services (un cadre = un service)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fr",
+              "label": "Français",
+              "type": "text",
+              "list": true
+            },
+            {
+              "name": "en",
+              "label": "Anglais",
+              "type": "text",
+              "list": true
+            }
+          ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -959,51 +1020,14 @@
       "type": "file",
       "path": "content/pages/spa-hammam.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -1013,14 +1037,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -1030,14 +1054,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -1048,7 +1072,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -1056,7 +1080,7 @@
         },
         {
           "name": "note",
-          "label": "Note",
+          "label": "Note en bas de la page",
           "type": "object",
           "fields": [
             {
@@ -1066,10 +1090,58 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -1079,51 +1151,14 @@
       "type": "file",
       "path": "content/pages/rooftop.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -1133,14 +1168,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -1150,14 +1185,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -1168,11 +1203,59 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -1182,51 +1265,14 @@
       "type": "file",
       "path": "content/pages/essaouira.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -1236,14 +1282,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -1253,14 +1299,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -1271,51 +1317,20 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
-            }
-          ]
-        },
-        {
-          "name": "galleryTitle",
-          "label": "Gallery Title",
-          "type": "object",
-          "fields": [
-            {
-              "name": "fr",
-              "label": "Français",
-              "type": "string"
-            },
-            {
-              "name": "en",
-              "label": "English",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "name": "galleryIntro",
-          "label": "Gallery Intro",
-          "type": "object",
-          "fields": [
-            {
-              "name": "fr",
-              "label": "Français",
-              "type": "text"
-            },
-            {
-              "name": "en",
-              "label": "English",
-              "type": "text"
             }
           ]
         },
         {
           "name": "entries",
-          "label": "Entries",
+          "label": "Les quatre textes sur Essaouira",
           "type": "object",
-          "list": true,
+          "list": {
+            "min": 4,
+            "max": 4
+          },
           "fields": [
             {
               "name": "t",
@@ -1329,7 +1344,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
@@ -1346,12 +1361,94 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             }
           ]
+        },
+        {
+          "name": "galleryTitle",
+          "label": "Titre au-dessus des photos",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fr",
+              "label": "Français",
+              "type": "string"
+            },
+            {
+              "name": "en",
+              "label": "Anglais",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "galleryIntro",
+          "label": "Texte au-dessus des photos",
+          "type": "object",
+          "fields": [
+            {
+              "name": "fr",
+              "label": "Français",
+              "type": "text"
+            },
+            {
+              "name": "en",
+              "label": "Anglais",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -1361,51 +1458,14 @@
       "type": "file",
       "path": "content/pages/rachid-haloui.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -1415,14 +1475,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -1432,14 +1492,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "subtitle",
-          "label": "Subtitle",
+          "label": "Sous-titre",
           "type": "object",
           "fields": [
             {
@@ -1449,14 +1509,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -1467,7 +1527,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -1475,7 +1535,7 @@
         },
         {
           "name": "factsTitle",
-          "label": "Facts Title",
+          "label": "Titre · 1re partie",
           "type": "object",
           "fields": [
             {
@@ -1485,14 +1545,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "facts",
-          "label": "Facts",
+          "label": "Texte · 1re partie",
           "type": "object",
           "fields": [
             {
@@ -1503,7 +1563,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -1511,7 +1571,7 @@
         },
         {
           "name": "villaTitle",
-          "label": "Villa Title",
+          "label": "Titre · 2e partie (la Villa)",
           "type": "object",
           "fields": [
             {
@@ -1521,14 +1581,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "villa",
-          "label": "Villa",
+          "label": "Texte · 2e partie (la Villa)",
           "type": "object",
           "fields": [
             {
@@ -1539,7 +1599,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -1547,7 +1607,7 @@
         },
         {
           "name": "signTitle",
-          "label": "Sign Title",
+          "label": "Titre · 3e partie (le signe)",
           "type": "object",
           "fields": [
             {
@@ -1557,14 +1617,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "sign",
-          "label": "Sign",
+          "label": "Texte · 3e partie (le signe)",
           "type": "object",
           "fields": [
             {
@@ -1575,11 +1635,59 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -1589,51 +1697,14 @@
       "type": "file",
       "path": "content/pages/reserver.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
-          "name": "meta",
-          "label": "Référencement (titre et description Google)",
-          "type": "object",
-          "fields": [
-            {
-              "name": "title",
-              "label": "Titre",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "string"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "string"
-                }
-              ]
-            },
-            {
-              "name": "desc",
-              "label": "Description",
-              "type": "object",
-              "fields": [
-                {
-                  "name": "fr",
-                  "label": "Français",
-                  "type": "text"
-                },
-                {
-                  "name": "en",
-                  "label": "English",
-                  "type": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "kicker",
-          "label": "Surtitre",
+          "label": "Petit mot au-dessus du titre",
           "type": "object",
           "fields": [
             {
@@ -1643,14 +1714,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "title",
-          "label": "Titre",
+          "label": "Grand titre de la page",
           "type": "object",
           "fields": [
             {
@@ -1660,14 +1731,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "intro",
-          "label": "Introduction",
+          "label": "Texte d'introduction (un cadre = un paragraphe)",
           "type": "object",
           "fields": [
             {
@@ -1678,7 +1749,7 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text",
               "list": true
             }
@@ -1686,12 +1757,12 @@
         },
         {
           "name": "form",
-          "label": "Form",
+          "label": "Mots du formulaire",
           "type": "object",
           "fields": [
             {
               "name": "name",
-              "label": "Name",
+              "label": "Nom",
               "type": "object",
               "fields": [
                 {
@@ -1701,14 +1772,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "email",
-              "label": "Email",
+              "label": "E-mail",
               "type": "object",
               "fields": [
                 {
@@ -1718,14 +1789,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "arrival",
-              "label": "Arrival",
+              "label": "Arrivée",
               "type": "object",
               "fields": [
                 {
@@ -1735,14 +1806,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "departure",
-              "label": "Departure",
+              "label": "Départ",
               "type": "object",
               "fields": [
                 {
@@ -1752,14 +1823,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "guests",
-              "label": "Guests",
+              "label": "Nombre de personnes",
               "type": "object",
               "fields": [
                 {
@@ -1769,14 +1840,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "apt",
-              "label": "Apt",
+              "label": "Appartement",
               "type": "object",
               "fields": [
                 {
@@ -1786,14 +1857,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "aptAny",
-              "label": "Apt Any",
+              "label": "Choix « sans préférence »",
               "type": "object",
               "fields": [
                 {
@@ -1803,7 +1874,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
@@ -1820,14 +1891,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "submit",
-              "label": "Submit",
+              "label": "Bouton d'envoi",
               "type": "object",
               "fields": [
                 {
@@ -1837,7 +1908,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
@@ -1846,7 +1917,7 @@
         },
         {
           "name": "formPending",
-          "label": "Form Pending",
+          "label": "Note au-dessus du formulaire",
           "type": "object",
           "fields": [
             {
@@ -1856,14 +1927,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text"
             }
           ]
         },
         {
           "name": "altTitle",
-          "label": "Alt Title",
+          "label": "Titre · Autrement",
           "type": "object",
           "fields": [
             {
@@ -1873,14 +1944,14 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "string"
             }
           ]
         },
         {
           "name": "alt",
-          "label": "Alt",
+          "label": "Téléphone et WhatsApp (à modifier avec Abderrahman)",
           "type": "object",
           "fields": [
             {
@@ -1890,10 +1961,58 @@
             },
             {
               "name": "en",
-              "label": "English",
+              "label": "Anglais",
               "type": "text"
             }
           ]
+        },
+        {
+          "name": "meta",
+          "label": "Pour Google et le partage du lien (vous pouvez laisser)",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titre affiché dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "required": true
+            },
+            {
+              "name": "desc",
+              "label": "Description affichée dans Google",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "fr",
+                  "label": "Français",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "Anglais",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "required": true
+            }
+          ],
+          "required": true
         }
       ]
     },
@@ -1903,6 +2022,10 @@
       "type": "file",
       "path": "content/site.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
           "name": "site",
@@ -1911,12 +2034,13 @@
           "fields": [
             {
               "name": "name",
-              "label": "Name",
+              "label": "Nom de la maison",
+              "required": true,
               "type": "string"
             },
             {
               "name": "category",
-              "label": "Category",
+              "label": "Catégorie",
               "type": "object",
               "fields": [
                 {
@@ -1926,7 +2050,7 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
@@ -1943,14 +2067,15 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "baseline",
-              "label": "Baseline",
+              "label": "Phrase d'accroche",
+              "hidden": true,
               "type": "object",
               "fields": [
                 {
@@ -1960,14 +2085,15 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "territory",
-              "label": "Territory",
+              "label": "Les quatre mots",
+              "hidden": true,
               "type": "object",
               "fields": [
                 {
@@ -1977,14 +2103,14 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "longSig",
-              "label": "Long Sig",
+              "label": "Phrase en bas de chaque page",
               "type": "object",
               "fields": [
                 {
@@ -1994,49 +2120,54 @@
                 },
                 {
                   "name": "en",
-                  "label": "English",
+                  "label": "Anglais",
                   "type": "string"
                 }
               ]
             },
             {
               "name": "city",
-              "label": "City",
+              "label": "Quartier et ville",
+              "required": true,
               "type": "string"
             },
             {
               "name": "address",
-              "label": "Address",
+              "label": "Adresse affichée",
               "type": "string"
             },
             {
               "name": "legalName",
-              "label": "Legal Name",
+              "label": "Nom de la société",
+              "hidden": true,
               "type": "string"
             },
             {
               "name": "email",
-              "label": "Email",
+              "label": "E-mail (active le formulaire de réservation, à voir avec Abderrahman)",
               "type": "string"
             },
             {
               "name": "phone",
-              "label": "Phone",
+              "label": "Téléphone affiché (à modifier avec Abderrahman)",
+              "required": true,
               "type": "string"
             },
             {
               "name": "phoneHref",
-              "label": "Phone Href",
+              "label": "Lien du téléphone (à modifier avec Abderrahman)",
+              "required": true,
               "type": "string"
             },
             {
               "name": "whatsapp",
-              "label": "Whatsapp",
+              "label": "Lien WhatsApp (à modifier avec Abderrahman)",
               "type": "string"
             },
             {
               "name": "instagram",
-              "label": "Instagram",
+              "label": "Lien Instagram",
+              "hidden": true,
               "type": "string"
             }
           ]
@@ -2049,6 +2180,10 @@
       "type": "file",
       "path": "src/media.json",
       "format": "json",
+      "operations": {
+        "create": false,
+        "delete": false
+      },
       "fields": [
         {
           "name": "sourceDir",
@@ -2059,7 +2194,8 @@
         {
           "name": "credit",
           "label": "Crédit photo",
-          "type": "string"
+          "type": "string",
+          "hidden": true
         },
         {
           "name": "images",
@@ -2067,12 +2203,16 @@
           "type": "object",
           "list": {
             "min": 35,
-            "max": 35
+            "max": 35,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{index}. {altFR}"
+            }
           },
           "fields": [
             {
               "name": "id",
-              "label": "Identifiant",
+              "label": "Identifiant (ne pas modifier)",
               "type": "string",
               "required": true,
               "readonly": true
@@ -2086,17 +2226,20 @@
             {
               "name": "file",
               "label": "Photo",
-              "type": "image"
+              "type": "image",
+              "required": true
             },
             {
               "name": "altFR",
               "label": "Légende (français)",
-              "type": "string"
+              "type": "string",
+              "required": true
             },
             {
               "name": "altEN",
               "label": "Légende (anglais)",
-              "type": "string"
+              "type": "string",
+              "required": true
             },
             {
               "name": "panorama",
